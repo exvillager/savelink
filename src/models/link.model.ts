@@ -1,5 +1,4 @@
 import mongoose,{Document, Schema} from "mongoose";
-import { boolean } from "zod";
 
 export interface Link extends Document {
     title: String,
