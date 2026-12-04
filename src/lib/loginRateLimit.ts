@@ -15,7 +15,7 @@ export const FAILURE_WINDOW_MS = 15 * 60 * 1000;
 export function getClientIp(request: NextRequest): string {
     const forwarded = request.headers.get("x-forwarded-for");
     if (forwarded) return forwarded.split(",")[0].trim();
-    return request.headers.get("x-real-ip") ?? request.ip ?? "unknown";
+    return request.headers.get("x-real-ip") ?? "unknown";
 }
 
 function failureKey(identifier: string): string {

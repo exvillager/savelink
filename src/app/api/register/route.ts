@@ -21,7 +21,7 @@ export async function POST(request:NextRequest) {
         if (!parseResult.success) {
             return NextResponse.json({
                 success: false,
-                message: parseResult.error.errors.map(err => err.message).join(", ")
+                message: parseResult.error.issues.map(err => err.message).join(", ")
               }, { status: 400 });
         }
 
